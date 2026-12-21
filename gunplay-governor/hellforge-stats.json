@@ -1,0 +1,700 @@
+{
+  "format": 1,
+  "weapons": {
+    "M-1000 Maxigun": {
+      "weapon.ergonomics": 20,
+      "weapon.recoil_climb_horizontal": 8,
+      "weapon.recoil_drift_horizontal": 16,
+      "weapon.sway": 0.9
+    },
+    "40-K Meltagun": {
+      "weapon.ergonomics": 30
+    },
+    "AC-8 Autocannon": {
+      "weapon.ergonomics": 20,
+      "weapon.recoil_climb_horizontal": 10,
+      "weapon.recoil_drift_horizontal": 100,
+      "weapon.recoil_drift_vertical": 400,
+      "weapon.sway": 0.9
+    },
+    "APW-1 Anti-Materiel Rifle": {
+      "weapon.ergonomics": 40,
+      "weapon.recoil_climb_horizontal": 8,
+      "weapon.recoil_climb_vertical": 160,
+      "weapon.recoil_drift_vertical": 120,
+      "weapon.sway": 0.7,
+      "weapon.third_person_reticle": 4
+    },
+    "AR-2 Coyote": {
+      "weapon.sway": 0.8,
+      "weapon.ergonomics": 55,
+      "weapon.horizontal_spread": 2,
+      "weapon.recoil_climb_horizontal": 8,
+      "weapon.recoil_climb_vertical": 90,
+      "weapon.recoil_drift_horizontal": 20,
+      "weapon.recoil_drift_vertical": 45,
+      "weapon.vertical_spread": 2
+    },
+    "AR-23 Liberator": {
+      "weapon.ergonomics": 70,
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.recoil_drift_horizontal": 10,
+      "weapon.sway": 0.5,
+      "weapon.recoil_climb_vertical": 40,
+      "weapon.recoil_drift_vertical": 20
+    },
+    "AR-23A Liberator Carbine": {
+      "weapon.ergonomics": 65,
+      "weapon.recoil_climb_vertical": 60,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.recoil_drift_vertical": 30,
+      "weapon.sway": 0.6
+    },
+    "AR-23C Liberator Concussive": {
+      "weapon.recoil_climb_horizontal": 8,
+      "weapon.recoil_drift_horizontal": 20,
+      "weapon.sway": 0.6,
+      "weapon.recoil_climb_vertical": 70,
+      "weapon.recoil_drift_vertical": 35
+    },
+    "AR-23P Liberator Penetrator": {
+      "weapon.ergonomics": 65,
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.recoil_climb_vertical": 50,
+      "weapon.sway": 0.5,
+      "weapon.recoil_drift_vertical": 25
+    },
+    "AR-32 Pacifier": {
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.sway": 0.6,
+      "weapon.recoil_climb_vertical": 60,
+      "weapon.recoil_drift_vertical": 30
+    },
+    "AR-59 Suppressor": {
+      "weapon.ergonomics": 65,
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.recoil_drift_horizontal": 10,
+      "weapon.sway": 0.6,
+      "weapon.recoil_climb_vertical": 50,
+      "weapon.recoil_drift_vertical": 25
+    },
+    "AR-61 Tenderizer": {
+      "weapon.ergonomics": 60,
+      "weapon.recoil_climb_horizontal": 10,
+      "weapon.recoil_climb_vertical": 100,
+      "weapon.recoil_drift_horizontal": 25,
+      "weapon.recoil_drift_vertical": 50,
+      "weapon.sway": 0.6,
+      "weapon.horizontal_spread": 2,
+      "weapon.vertical_spread": 2
+    },
+    "AR/GL-21 One-Two": {
+      "weapon.ergonomics": 50,
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_climb_vertical": 70,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.recoil_drift_vertical": 35,
+      "weapon.sway": 0.7
+    },
+    "AR/GL-21 One-Two / underbarrel": {
+      "weapon.sway": 0.8
+    },
+    "ARC-12 Blitzer": {
+      "weapon.horizontal_spread": 500,
+      "weapon.vertical_spread": 300,
+      "weapon.sway": 0.8
+    },
+    "ARC-3 Arc Thrower": {
+      "weapon.sway": 0.8
+    },
+    "B/FLAM-80 Cremator": {
+      "weapon.ergonomics": 20
+    },
+    "BR-14 Adjudicator": {
+      "weapon.ergonomics": 60,
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.recoil_drift_vertical": 40,
+      "weapon.sway": 0.6,
+      "weapon.recoil_climb_vertical": 80
+    },
+    "CB-9 Exploding Crossbow": {
+      "weapon.ergonomics": 50,
+      "weapon.sway": 0.8,
+      "weapon.horizontal_spread": 5,
+      "weapon.vertical_spread": 5,
+      "weapon.recoil_climb_vertical": 100,
+      "weapon.recoil_drift_vertical": 50
+    },
+    "CQC-20 Breaching Hammer": {
+      "weapon.ergonomics": 80
+    },
+    "DBS-2 Double Freedom": {
+      "weapon.ergonomics": 60,
+      "weapon.recoil_climb_horizontal": 40,
+      "weapon.recoil_climb_vertical": 240,
+      "weapon.sway": 0.9,
+      "weapon.horizontal_spread": 120
+    },
+    "EAT-17 Expendable Anti-Tank": {
+      "weapon.ergonomics": 20
+    },
+    "EAT-411 Leveller": {
+      "weapon.ergonomics": 20
+    },
+    "EAT-700 Expendable Napalm": {
+      "weapon.ergonomics": 20
+    },
+    "FLAM-40 Flamethrower": {
+      "weapon.ergonomics": 30,
+      "weapon.sway": 0.9
+    },
+    "FLAM-66 Torcher": {
+      "weapon.ergonomics": 50,
+      "weapon.sway": 0.9
+    },
+    "GL-15 Evictor": {
+      "weapon.ergonomics": 60,
+      "weapon.sway": 0.8,
+      "weapon.vertical_spread": 15,
+      "weapon.recoil_climb_horizontal": 20,
+      "weapon.recoil_drift_vertical": 100,
+      "weapon.recoil_drift_horizontal": 50
+    },
+    "GL-21 Grenade Launcher": {
+      "weapon.ergonomics": 30,
+      "weapon.sway": 0.8,
+      "weapon.recoil_drift_horizontal": 50,
+      "weapon.recoil_drift_vertical": 100,
+      "weapon.horizontal_spread": 15,
+      "weapon.vertical_spread": 15,
+      "weapon.recoil_climb_horizontal": 20,
+      "weapon.recoil_climb_vertical": 200
+    },
+    "GL-28 Belt-Fed Grenade Launcher": {
+      "weapon.ergonomics": 30,
+      "weapon.sway": 0.9
+    },
+    "GL-52 De-Escalator": {
+      "weapon.ergonomics": 30,
+      "weapon.sway": 0.8
+    },
+    "GP-20 Ultimatum": {
+      "weapon.ergonomics": 40,
+      "weapon.recoil_climb_horizontal": 8,
+      "weapon.recoil_climb_vertical": 200,
+      "weapon.recoil_drift_vertical": 100,
+      "weapon.horizontal_spread": 25,
+      "weapon.vertical_spread": 25
+    },
+    "GP-31 Grenade Pistol": {
+      "weapon.ergonomics": 75,
+      "weapon.recoil_climb_horizontal": 20,
+      "weapon.recoil_climb_vertical": 220,
+      "weapon.recoil_drift_horizontal": 50,
+      "weapon.recoil_drift_vertical": 110,
+      "weapon.horizontal_spread": 20,
+      "weapon.vertical_spread": 20
+    },
+    "GR-8 Recoilless Rifle": {
+      "weapon.sway": 0.8
+    },
+    "JAR-5 Dominator": {
+      "weapon.horizontal_spread": 5,
+      "weapon.recoil_climb_horizontal": 30,
+      "weapon.recoil_climb_vertical": 300,
+      "weapon.recoil_drift_horizontal": 75,
+      "weapon.recoil_drift_vertical": 150,
+      "weapon.vertical_spread": 5
+    },
+    "LAS-12 Sai": {
+      "weapon.sway": 0.8,
+      "weapon.recoil_climb_horizontal": 3,
+      "weapon.recoil_climb_vertical": 6,
+      "weapon.recoil_drift_horizontal": 5,
+      "weapon.recoil_drift_vertical": 7.5
+    },
+    "LAS-13 Trident": {
+      "weapon.horizontal_spread": 150,
+      "weapon.sway": 0.8,
+      "weapon.recoil_climb_vertical": 10,
+      "weapon.recoil_drift_horizontal": 2.5,
+      "weapon.recoil_drift_vertical": 5
+    },
+    "LAS-16 Sickle": {
+      "weapon.horizontal_spread": 12,
+      "weapon.vertical_spread": 12,
+      "weapon.sway": 0.8,
+      "weapon.recoil_climb_vertical": 2,
+      "weapon.recoil_drift_horizontal": 2.5,
+      "weapon.recoil_drift_vertical": 5
+    },
+    "LAS-17 Double-Edge Sickle": {
+      "weapon.horizontal_spread": 12,
+      "weapon.sway": 0.8,
+      "weapon.vertical_spread": 12,
+      "weapon.recoil_climb_vertical": 2,
+      "weapon.recoil_drift_horizontal": 2.5,
+      "weapon.recoil_drift_vertical": 5
+    },
+    "LAS-22 Shear": {
+      "weapon.sway": 0.7
+    },
+    "LAS-5 Scythe": {
+      "weapon.ergonomics": 75,
+      "weapon.sway": 0.7
+    },
+    "LAS-58 Talon": {
+      "weapon.horizontal_spread": 0.5,
+      "weapon.sway": 0.8,
+      "weapon.vertical_spread": 0.5
+    },
+    "LAS-7 Dagger": {
+      "weapon.sway": 0.7
+    },
+    "LAS-98 Laser Cannon": {
+      "weapon.sway": 0.8
+    },
+    "LAS-99 Quasar Cannon": {
+      "weapon.ergonomics": 40,
+      "weapon.recoil_climb_vertical": 120,
+      "weapon.recoil_drift_vertical": 120,
+      "weapon.sway": 0.8
+    },
+    "M-105 Stalwart": {
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_climb_vertical": 8,
+      "weapon.recoil_drift_horizontal": 12,
+      "weapon.recoil_drift_vertical": 20,
+      "weapon.sway": 0.8,
+      "weapon.horizontal_spread": 4,
+      "weapon.vertical_spread": 4
+    },
+    "M6C/SOCOM Pistol": {
+      "weapon.ergonomics": 90,
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.recoil_climb_vertical": 90,
+      "weapon.recoil_drift_horizontal": 10,
+      "weapon.sway": 0.8,
+      "weapon.horizontal_spread": 5,
+      "weapon.vertical_spread": 5,
+      "weapon.recoil_drift_vertical": 45
+    },
+    "M7S SMG": {
+      "weapon.sway": 0.7,
+      "weapon.horizontal_spread": 3,
+      "weapon.vertical_spread": 3,
+      "weapon.recoil_climb_horizontal": 3,
+      "weapon.recoil_climb_vertical": 20,
+      "weapon.recoil_drift_horizontal": 7.5,
+      "weapon.recoil_drift_vertical": 10
+    },
+    "M90A Shotgun": {
+      "weapon.ergonomics": 60,
+      "weapon.sway": 0.9,
+      "weapon.horizontal_spread": 150,
+      "weapon.recoil_drift_vertical": 100,
+      "weapon.vertical_spread": 150
+    },
+    "MA5C Assault Rifle": {
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_climb_vertical": 100,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.sway": 0.7,
+      "weapon.recoil_drift_vertical": 50
+    },
+    "MG-206 Heavy Machine Gun": {
+      "weapon.ergonomics": 20,
+      "weapon.recoil_climb_horizontal": 18,
+      "weapon.recoil_climb_vertical": 24,
+      "weapon.recoil_drift_horizontal": 24,
+      "weapon.recoil_drift_vertical": 60,
+      "weapon.sway": 0.8,
+      "weapon.horizontal_spread": 4,
+      "weapon.vertical_spread": 4
+    },
+    "MG-43 Machine Gun": {
+      "weapon.ergonomics": 30,
+      "weapon.recoil_climb_horizontal": 12,
+      "weapon.recoil_climb_vertical": 16,
+      "weapon.recoil_drift_horizontal": 18,
+      "weapon.recoil_drift_vertical": 40,
+      "weapon.sway": 0.8
+    },
+    "MGX-42 Bullet Storm": {
+      "weapon.ergonomics": 40,
+      "weapon.sway": 0.7
+    },
+    "MLS-4X Commando": {
+      "weapon.sway": 0.8
+    },
+    "MP-98 Knight": {
+      "weapon.sway": 0.7,
+      "weapon.horizontal_spread": 4,
+      "weapon.vertical_spread": 4,
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.recoil_climb_vertical": 30,
+      "weapon.recoil_drift_vertical": 15
+    },
+    "P-113 Verdict": {
+      "weapon.ergonomics": 90,
+      "weapon.recoil_climb_vertical": 120,
+      "weapon.recoil_drift_vertical": 60,
+      "weapon.recoil_drift_horizontal": 25,
+      "weapon.sway": 0.9,
+      "weapon.horizontal_spread": 5,
+      "weapon.vertical_spread": 5
+    },
+    "P-19 Redeemer": {
+      "weapon.ergonomics": 80,
+      "weapon.sway": 0.8,
+      "weapon.horizontal_spread": 5,
+      "weapon.vertical_spread": 5,
+      "weapon.recoil_drift_horizontal": 10,
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.recoil_climb_vertical": 30,
+      "weapon.recoil_drift_vertical": 15
+    },
+    "P-2 Peacemaker": {
+      "weapon.horizontal_spread": 4,
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_climb_vertical": 70,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.sway": 0.7,
+      "weapon.vertical_spread": 4,
+      "weapon.recoil_drift_vertical": 35
+    },
+    "P-33 Missile Pistol": {
+      "weapon.sway": 0.9,
+      "weapon.ergonomics": 55
+    },
+    "P-34 Breacher": {
+      "weapon.sway": 0.9
+    },
+    "P-35 Re-Educator": {
+      "weapon.sway": 0.8
+    },
+    "P-4 Senator": {
+      "weapon.ergonomics": 75,
+      "weapon.horizontal_spread": 2,
+      "weapon.recoil_climb_horizontal": 12,
+      "weapon.recoil_climb_vertical": 240,
+      "weapon.recoil_drift_horizontal": 30,
+      "weapon.recoil_drift_vertical": 120,
+      "weapon.vertical_spread": 2,
+      "weapon.sway": 0.9
+    },
+    "P-69 Veto": {
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.sway": 0.8,
+      "weapon.horizontal_spread": 5,
+      "weapon.vertical_spread": 5,
+      "weapon.recoil_climb_vertical": 90,
+      "weapon.recoil_drift_vertical": 45
+    },
+    "P-72 Crisper": {
+      "weapon.sway": 0.9
+    },
+    "P-92 Warrant": {
+      "weapon.sway": 0.8
+    },
+    "P/40-K Bolt Pistol": {
+      "weapon.ergonomics": 45,
+      "weapon.horizontal_spread": 5,
+      "weapon.recoil_climb_horizontal": 80,
+      "weapon.recoil_climb_vertical": 360,
+      "weapon.recoil_drift_horizontal": 100,
+      "weapon.recoil_drift_vertical": 180,
+      "weapon.vertical_spread": 5,
+      "weapon.sway": 0.9
+    },
+    "PLAS-1 Scorcher": {
+      "weapon.sway": 0.7,
+      "weapon.horizontal_spread": 5,
+      "weapon.vertical_spread": 5,
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.recoil_drift_horizontal": 10
+    },
+    "PLAS-101 Purifier": {
+      "weapon.sway": 0.8,
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.recoil_drift_horizontal": 10
+    },
+    "PLAS-15 Loyalist": {
+      "weapon.ergonomics": 80,
+      "weapon.sway": 0.8
+    },
+    "PLAS-39 Accelerator Rifle": {
+      "weapon.ergonomics": 50,
+      "weapon.sway": 0.8,
+      "weapon.horizontal_spread": 2,
+      "weapon.vertical_spread": 2,
+      "weapon.recoil_climb_horizontal": 2,
+      "weapon.recoil_climb_vertical": 10,
+      "weapon.recoil_drift_horizontal": 5,
+      "weapon.recoil_drift_vertical": 10
+    },
+    "PLAS-45 Epoch": {
+      "weapon.ergonomics": 30,
+      "weapon.horizontal_spread": 15,
+      "weapon.sway": 0.8,
+      "weapon.vertical_spread": 15
+    },
+    "R-2 Amendment": {
+      "weapon.sway": 0.5,
+      "weapon.recoil_climb_vertical": 120,
+      "weapon.recoil_drift_vertical": 60,
+      "weapon.ergonomics": 65
+    },
+    "R-2124 Constitution": {
+      "weapon.recoil_climb_vertical": 160,
+      "weapon.recoil_drift_vertical": 80,
+      "weapon.sway": 0.5
+    },
+    "R-36 Eruptor": {
+      "weapon.ergonomics": 30,
+      "weapon.horizontal_spread": 2,
+      "weapon.vertical_spread": 2,
+      "weapon.recoil_climb_horizontal": 20,
+      "weapon.recoil_climb_vertical": 150,
+      "weapon.recoil_drift_horizontal": 50,
+      "weapon.recoil_drift_vertical": 75
+    },
+    "R-4 Hyena": {
+      "weapon.ergonomics": 55,
+      "weapon.recoil_climb_horizontal": 10,
+      "weapon.recoil_climb_vertical": 140,
+      "weapon.recoil_drift_vertical": 70,
+      "weapon.sway": 0.7,
+      "weapon.recoil_drift_horizontal": 25
+    },
+    "R-6 Deadeye": {
+      "weapon.horizontal_spread": 2,
+      "weapon.recoil_climb_horizontal": 12,
+      "weapon.recoil_climb_vertical": 200,
+      "weapon.recoil_drift_horizontal": 30,
+      "weapon.recoil_drift_vertical": 100,
+      "weapon.sway": 0.7,
+      "weapon.vertical_spread": 2
+    },
+    "R-63 Diligence": {
+      "weapon.ergonomics": 60,
+      "weapon.horizontal_spread": 0.1,
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_climb_vertical": 120,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.recoil_drift_vertical": 60,
+      "weapon.sway": 0.6,
+      "weapon.vertical_spread": 0.1
+    },
+    "R-63CS Diligence Counter Sniper": {
+      "weapon.ergonomics": 55,
+      "weapon.horizontal_spread": 0.1,
+      "weapon.recoil_climb_horizontal": 8,
+      "weapon.recoil_drift_horizontal": 20,
+      "weapon.recoil_drift_vertical": 80,
+      "weapon.vertical_spread": 0.1,
+      "weapon.sway": 0.6,
+      "weapon.recoil_climb_vertical": 160
+    },
+    "R-72 Censor": {
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_climb_vertical": 100,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.recoil_drift_vertical": 50,
+      "weapon.sway": 0.6
+    },
+    "R/40-K Hot-Shot Marksman Rifle": {
+      "weapon.ergonomics": 50,
+      "weapon.sway": 0.7,
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.recoil_climb_vertical": 30,
+      "weapon.recoil_drift_vertical": 15
+    },
+    "RL-77 Airburst Rocket Launcher": {
+      "weapon.sway": 0.9
+    },
+    "RS-422 Railgun": {
+      "weapon.ergonomics": 40,
+      "weapon.recoil_climb_vertical": 80,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.recoil_drift_vertical": 120,
+      "weapon.sway": 0.7
+    },
+    "S-11 Speargun": {
+      "weapon.ergonomics": 40,
+      "weapon.recoil_climb_horizontal": 10,
+      "weapon.recoil_climb_vertical": 50,
+      "weapon.recoil_drift_horizontal": 25,
+      "weapon.recoil_drift_vertical": 150,
+      "weapon.sway": 0.8,
+      "weapon.horizontal_spread": 1,
+      "weapon.vertical_spread": 1
+    },
+    "SG-20 Halt": {
+      "weapon.recoil_climb_vertical": 160,
+      "weapon.sway": 0.8,
+      "weapon.recoil_drift_vertical": 80
+    },
+    "SG-22 Bushwhacker": {
+      "weapon.recoil_climb_vertical": 200,
+      "weapon.recoil_drift_horizontal": 30,
+      "weapon.recoil_drift_vertical": 80,
+      "weapon.sway": 0.9
+    },
+    "SG-225 Breaker": {
+      "weapon.recoil_climb_horizontal": 30,
+      "weapon.recoil_drift_horizontal": 20,
+      "weapon.recoil_drift_vertical": 60,
+      "weapon.sway": 0.8,
+      "weapon.recoil_climb_vertical": 120
+    },
+    "SG-225IE Breaker Incendiary": {
+      "weapon.horizontal_spread": 200,
+      "weapon.recoil_climb_horizontal": 24,
+      "weapon.recoil_drift_horizontal": 16,
+      "weapon.recoil_drift_vertical": 50,
+      "weapon.vertical_spread": 200,
+      "weapon.sway": 0.8,
+      "weapon.recoil_climb_vertical": 100
+    },
+    "SG-225SP Breaker Spray&Pray": {
+      "weapon.recoil_climb_horizontal": 24,
+      "weapon.recoil_climb_vertical": 100,
+      "weapon.recoil_drift_horizontal": 16,
+      "weapon.recoil_drift_vertical": 50,
+      "weapon.sway": 0.8
+    },
+    "SG-451 Cookout": {
+      "weapon.horizontal_spread": 180,
+      "weapon.recoil_climb_vertical": 160,
+      "weapon.recoil_drift_horizontal": 32,
+      "weapon.recoil_drift_vertical": 80,
+      "weapon.vertical_spread": 150,
+      "weapon.sway": 0.8
+    },
+    "SG-8 Punisher": {
+      "weapon.recoil_climb_vertical": 160,
+      "weapon.recoil_drift_horizontal": 32,
+      "weapon.recoil_drift_vertical": 80,
+      "weapon.sway": 0.8
+    },
+    "SG-88 Break-Action Shotgun": {
+      "weapon.ergonomics": 60,
+      "weapon.horizontal_spread": 120,
+      "weapon.recoil_climb_horizontal": 40,
+      "weapon.recoil_climb_vertical": 240,
+      "weapon.recoil_drift_horizontal": 60,
+      "weapon.recoil_drift_vertical": 120,
+      "weapon.vertical_spread": 120
+    },
+    "SG-8P Punisher Plasma": {
+      "weapon.sway": 0.8
+    },
+    "SG-8S Slugger": {
+      "weapon.sway": 0.8,
+      "weapon.recoil_drift_vertical": 100
+    },
+    "SG-97 Sweeper": {
+      "weapon.horizontal_spread": 105,
+      "weapon.recoil_climb_horizontal": 36,
+      "weapon.recoil_drift_horizontal": 24,
+      "weapon.sway": 0.7,
+      "weapon.recoil_drift_vertical": 75
+    },
+    "SMG-203 Gallant": {
+      "weapon.sway": 0.7,
+      "weapon.horizontal_spread": 4,
+      "weapon.vertical_spread": 4,
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.recoil_climb_vertical": 40,
+      "weapon.recoil_drift_horizontal": 10,
+      "weapon.recoil_drift_vertical": 20
+    },
+    "SMG-32 Reprimand": {
+      "weapon.ergonomics": 70,
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_climb_vertical": 70,
+      "weapon.sway": 0.6,
+      "weapon.horizontal_spread": 3,
+      "weapon.vertical_spread": 3,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.recoil_drift_vertical": 35
+    },
+    "SMG-37 Defender": {
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_climb_vertical": 60,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.recoil_drift_vertical": 30,
+      "weapon.sway": 0.7,
+      "weapon.horizontal_spread": 4,
+      "weapon.vertical_spread": 4
+    },
+    "SMG-72 Pummeler": {
+      "weapon.recoil_climb_horizontal": 8,
+      "weapon.recoil_climb_vertical": 80,
+      "weapon.recoil_drift_horizontal": 20,
+      "weapon.recoil_drift_vertical": 40,
+      "weapon.sway": 0.7,
+      "weapon.horizontal_spread": 4,
+      "weapon.vertical_spread": 4
+    },
+    "SMG/FLAM-34 Stoker": {
+      "weapon.sway": 0.8,
+      "weapon.ergonomics": 70,
+      "weapon.recoil_climb_vertical": 60,
+      "weapon.recoil_drift_vertical": 30,
+      "weapon.horizontal_spread": 4,
+      "weapon.vertical_spread": 4,
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_drift_horizontal": 15
+    },
+    "StA-11 SMG": {
+      "weapon.horizontal_spread": 4,
+      "weapon.vertical_spread": 4,
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.recoil_climb_vertical": 20,
+      "weapon.recoil_drift_vertical": 10
+    },
+    "StA-52 Assault Rifle": {
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.sway": 0.6,
+      "weapon.ergonomics": 65
+    },
+    "StA-X3 W.A.S.P. Launcher": {
+      "weapon.ergonomics": 30,
+      "weapon.sway": 0.9
+    },
+    "TX-41 Sterilizer": {
+      "weapon.ergonomics": 30,
+      "weapon.sway": 0.9
+    },
+    "VG-70 Variable": {
+      "weapon.ergonomics": 50,
+      "weapon.recoil_drift_horizontal": 5,
+      "weapon.sway": 0.8,
+      "weapon.recoil_climb_vertical": 10,
+      "weapon.recoil_drift_vertical": 5,
+      "weapon.recoil_climb_horizontal": 2
+    },
+    "P-11 Stim Pistol": {
+      "weapon.sway": 0.6
+    },
+    "AR-11 Arbitrator": {
+      "weapon.ergonomics": 50,
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.sway": 0.8,
+      "weapon.recoil_drift_vertical": 10
+    },
+    "AR-11 Arbitrator / underbarrel": {
+      "weapon.ergonomics": 50,
+      "weapon.horizontal_spread": 130,
+      "weapon.recoil_climb_horizontal": 40,
+      "weapon.recoil_climb_vertical": 150,
+      "weapon.recoil_drift_horizontal": 40,
+      "weapon.sway": 0.9
+    }
+  }
+}

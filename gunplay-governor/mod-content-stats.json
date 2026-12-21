@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "mod:giblett.scope-of-authority": {
+    "R-40 Sightliner": {
+      "weapon.ergonomics": 55,
+      "weapon.third_person_reticle": 4,
+      "weapon.sway": 0.5
+    },
+    "P-44 Mist": {
+      "weapon.ergonomics": 80,
+      "weapon.recoil_drift_vertical": 30,
+      "weapon.vertical_spread": 5,
+      "weapon.sway": 0.7,
+      "weapon.horizontal_spread": 5,
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_climb_vertical": 60,
+      "weapon.recoil_drift_horizontal": 15
+    }
+  },
+  "mod:giblett/amw20_apex/apex": {
+    "giblett/amw20_apex/apex": {
+      "weapon.ergonomics": 20,
+      "weapon.recoil_climb_horizontal": 12,
+      "weapon.recoil_climb_vertical": 120,
+      "weapon.recoil_drift_horizontal": 120,
+      "weapon.recoil_drift_vertical": 480,
+      "weapon.third_person_reticle": 4,
+      "weapon.sway": 0.8
+    }
+  },
+  "mod:giblett/las44_nova/nova": {
+    "giblett/las44_nova/nova": {
+      "weapon.ergonomics": 50,
+      "weapon.sway": 0.7,
+      "weapon.recoil_climb_vertical": 80,
+      "weapon.recoil_drift_vertical": 80
+    }
+  },
+  "mod:giblett/incinerator/incinerator": {
+    "giblett/incinerator/incinerator": {
+      "weapon.ergonomics": 30,
+      "weapon.sway": 0.8
+    }
+  },
+  "mod:giblett/pylon_launcher/pylon_launcher": {
+    "giblett/pylon_launcher/pylon_launcher": {
+      "weapon.ergonomics": 40,
+      "weapon.sway": 0.8,
+      "weapon.horizontal_spread": 1,
+      "weapon.vertical_spread": 1,
+      "weapon.recoil_drift_horizontal": 25,
+      "weapon.recoil_drift_vertical": 150,
+      "weapon.recoil_climb_horizontal": 10,
+      "weapon.recoil_climb_vertical": 50
+    }
+  },
+  "mod:giblett/sanitiser/sanitiser": {
+    "giblett/sanitiser/sanitiser": {
+      "weapon.ergonomics": 20
+    }
+  },
+  "mod:alazynoob/ar23l_backport/assault_rifle_legacy": {
+    "alazynoob/ar23l_backport/assault_rifle_legacy": {
+      "weapon.sway": 0.5,
+      "weapon.recoil_climb_horizontal": 4,
+      "weapon.recoil_climb_vertical": 20,
+      "weapon.recoil_drift_horizontal": 10,
+      "weapon.recoil_drift_vertical": 15
+    }
+  },
+  "mod:giblett/laser_bushwhacker/laser_bushwhacker": {
+    "giblett/laser_bushwhacker/laser_bushwhacker": {
+      "weapon.horizontal_spread": 150,
+      "weapon.sway": 0.8
+    }
+  },
+  "mod:giblett/laser_dmr/laser_dmr": {
+    "giblett/laser_dmr/laser_dmr": {
+      "weapon.horizontal_spread": 0.5,
+      "weapon.sway": 0.6,
+      "weapon.vertical_spread": 0.5
+    }
+  },
+  "mod:dune/lasgun": {
+    "dune/lasgun": {
+      "weapon.sway": 0.8,
+      "weapon.horizontal_spread": 12,
+      "weapon.vertical_spread": 12,
+      "weapon.recoil_climb_horizontal": 1,
+      "weapon.recoil_climb_vertical": 2,
+      "weapon.recoil_drift_horizontal": 2.5,
+      "weapon.recoil_drift_vertical": 5
+    }
+  }
+}

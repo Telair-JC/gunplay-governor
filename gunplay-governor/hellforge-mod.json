@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "local.gunplay-governor",
+  "name": "Gunplay Governor",
+  "icon": "icon.png",
+  "version": "0.9.0",
+  "description": "Changes all weapon gunplay. Weapon handling is snappier, aim holds steadier, and recoil feels more relevant and predictable.\n\n• Weapon ergonomics generally increased and normalized.\n• Weapon sway significantly reduced, especially for the most standard-issue weapons.\n• Recoil and spread adjustments modified with the goal of recoil feeling more normalized across the board.\n• Third-person crosshairs added for weapons that were missing them.\n• Includes support for weapons added by other mods, such as the AR-23L Liberator Legacy and Scope of Authority Backports, so that they feel like the rest of the arsenal when you have them installed.\n  – (See compatibility lists for details; this is an ongoing work in progress.)\n• Changes were designed around the Complete Experience.\n  – As such, some underperforming vanilla weapons may feel slightly worse (due to recoil) as a result, while only using the Vanilla+ modpack.\n\nRequired together with Arsenal Augmenter.",
+  "url": "https://github.com/Telair-JC/gunplay-governor",
+  "gameplay": true,
+  "coop": "shared",
+  "code": {
+    "dll": "gunplay_governor.dll",
+    "sdk": 13
+  }
+}
