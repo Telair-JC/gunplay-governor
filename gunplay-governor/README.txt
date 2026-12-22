@@ -1,4 +1,4 @@
-Gunplay Governor 0.9.0 beta (HellForge shared gameplay mod)
+Gunplay Governor 0.9.1 beta (HellForge shared gameplay mod)
 Part of the Helldivers Hotfixer Modpack (https://github.com/Telair-JC/helldivers-hotfixer). Required together with Arsenal Augmenter.
 In: Complete Experience and Vanilla+ Experience.
 
@@ -22,7 +22,7 @@ WEAPONS ADDED BY OTHER MODS
   installed has its values skipped with one log line.
 
 INSTALL
-  1. Put gunplay-governor-0.9.0.zip in <HellForge>\mods (keep it as the zip).
+  1. Put gunplay-governor-0.9.1.zip in <HellForge>\mods (keep it as the zip).
   2. Switch it on on the Mods page.
   3. Play. Changes apply to the next session.
 

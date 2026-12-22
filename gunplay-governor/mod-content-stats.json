@@ -62,10 +62,10 @@
   "mod:alazynoob/ar23l_backport/assault_rifle_legacy": {
     "alazynoob/ar23l_backport/assault_rifle_legacy": {
       "weapon.sway": 0.5,
-      "weapon.recoil_climb_horizontal": 4,
-      "weapon.recoil_climb_vertical": 20,
-      "weapon.recoil_drift_horizontal": 10,
-      "weapon.recoil_drift_vertical": 15
+      "weapon.recoil_climb_horizontal": 6,
+      "weapon.recoil_climb_vertical": 60,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.recoil_drift_vertical": 30
     }
   },
   "mod:giblett/laser_bushwhacker/laser_bushwhacker": {
