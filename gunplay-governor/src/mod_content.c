@@ -13,7 +13,8 @@
  * The pages are in mod_pages.h (generated from F8's catalogue and Scope of Authority's pages). Each value is a live edit
  * (set_live): HellForge keeps it for the session and renews it when the game reloads its data. F8's own saved values for
  * the same fields, if any, sit above these (an editor's live edit outranks a code mod's). Nothing is written to any
- * file. Every value that cannot be applied is named in this mod's log with the reason. */
+ * file. Every value that cannot be applied is named in this mod's log with the reason. Every value written to another mod's
+ * content is then read back every 3 s for 30 s and put back if that mod changed it (VERIFY, below). */
 
 /* Which parts of this file the mod built from it uses. Meta Mender uses all of it. Gunplay Governor carries a copy of this file with
  * all three switches at 0: it applies the stat rows only. */
@@ -27,7 +28,10 @@
 #endif
 #define MOD_CONTENT_FALCHION_HEAT 0
 #ifndef MOD_CONTENT_FALCHION_HEAT
-#define MOD_CONTENT_FALCHION_HEAT 1 /* the LAS-23 Falchion's heat per shot (a hook on the game's heat record, after the Laser Bushwhacker's own) */
+#define MOD_CONTENT_FALCHION_HEAT 1 /* the LAS-23 Falchion's heat per shot (the Laser Bushwhacker's own heat per shot variable) */
+#endif
+#ifndef MOD_CONTENT_VERIFY
+#define MOD_CONTENT_VERIFY 1 /* the values written to other mods' content are read back every 3 s for 30 s and put back if changed */
 #endif
 #include <stdint.h>
 #include <stdio.h>
@@ -53,6 +57,12 @@ static float g_wait, g_waited;
 static cJSON* g_values;
 
 #define LOG(...) g_hf->log(g_mod, __VA_ARGS__)
+
+/* what is written to another mod's content is watched afterwards (VERIFY, below the description text) */
+static void Guard(HfRef target, const HfField* field, const HfValue* value, uint32_t flags, const char* what);
+static int RewriteLineOk(void);
+static void VerifyArm(const char* why);
+static void VerifyTick(float dt);
 
 /* ---- reading the values file ------------------------------------------------------------------------------------ */
 
@@ -192,7 +202,13 @@ static int Write(const PageRow* row, uint64_t ref, double value, const char* whe
 {
     HfField field = {row->component, LAYOUT, row->offset, (uint16_t)(row->type == HF_TYPE_U8 ? 1 : 4), row->type, 0};
     HfValue v = {row->type, row->unlimited && value == -1 ? 4294967295.0 : value, 0};
-    if (g_hf->set_live(g_mod, ref, &field, &v, row->shared ? HF_LIVE_SHARED : 0)) return 1;
+    if (g_hf->set_live(g_mod, ref, &field, &v, row->shared ? HF_LIVE_SHARED : 0))
+    {
+        char what[200];
+        snprintf(what, sizeof what, "%s %s", where, key);
+        Guard(ref, &field, &v, row->shared ? HF_LIVE_SHARED : 0, what);
+        return 1;
+    }
     LOG("mod content: %s %s = %g refused (%s)", where, key, value, g_hf->last_log(g_mod));
     return 0;
 }
@@ -340,6 +356,8 @@ static const BeamRow kBeamRows[] = {
     {"weapon.recoil_climb_vertical", "WeaponDataComponentData", 0x20, HF_TYPE_F32, 0},
     {"weapon.recoil_drift_horizontal", "WeaponDataComponentData", 0x00, HF_TYPE_F32, 0},
     {"weapon.recoil_drift_vertical", "WeaponDataComponentData", 0x04, HF_TYPE_F32, 0},
+    /* the Laser Bushwhacker's cooling: it sets it once, in its own heat record (+0x80), and nothing rewrites it, unlike its heat per shot */
+    {"heat.cool_per_second", "WeaponHeatComponentData", 0x80, HF_TYPE_F32, 0},
     {"beam.damage.damage.standard_damage", "DamageInfo", 0x04, HF_TYPE_I32, 1},
     {"beam.damage.damage.durable_damage", "DamageInfo", 0x08, HF_TYPE_I32, 1},
     {"beam.damage.damage.stagger", "DamageInfo", 0x20, HF_TYPE_U32, 1},
@@ -355,60 +373,127 @@ static const BeamDamageNames kBeamDamage[] = {
 
 #if MOD_CONTENT_FALCHION_HEAT
 /* ---- LAS-23 Falchion heat per shot -----------------------------------------------------------------------------------
- * "heat.heat_per_shot" in the Laser Bushwhacker's category. It cannot be a plain live edit: the Laser Bushwhacker hooks the
- * game's WeaponHeatRecord (an entity's WeaponHeatComponentData) and, each time the game asks for the held Falchion's record,
- * writes its own value from laser-bushwhacker.ini (heat_per_shot, 15) into +0x74 of it, which would put back an edit made
- * before. So this mod hooks the same function with a higher priority than the Laser Bushwhacker's (0), which puts this hook
- * first in the chain: it calls on (through the Laser Bushwhacker's hook and the game's code) and then sets +0x74 on the record
- * that came back. Only a Falchion's record is touched, and only the single shot: the focused shot's heat is a little over the
- * heat capacity (+0x60; one shot overheats it) and its charge-up pulses heat nothing, so a value between 0 and the capacity
- * is the single shot. The hook goes in only once the Falchion has been found (the check in ApplyBeamWeapon), and a HellForge
- * without game functions by name (SDK 16) skips the value with one log line. */
+ * "heat.heat_per_shot" in the Laser Bushwhacker's category. The weapon's heat record is not edited: the Laser Bushwhacker keeps
+ * its own heat per shot (heat_per_shot in laser-bushwhacker.ini, 15) in a variable of its own and writes that into +0x74 of the
+ * held Falchion's heat record every time the game asks for the record. An edit of the record is put back at once, and a hook that
+ * writes the record after it makes two writes on every call of a function the game's cooling step runs through; the first build of
+ * this mod did that and the Falchion stopped cooling down. So the record and the game's functions are left alone, and the one
+ * place the number comes from is changed instead: the variable, once. The Laser Bushwhacker then writes the new value itself.
+ * The variable sits in that mod's data right before the focused shot's heat (the capacity x 1.05), so it is found as that pair of
+ * floats (the Falchion's current heat per shot, then its capacity x 1.05) in the Laser Bushwhacker's module; if the pair is not
+ * there exactly once, nothing is written. Looked at every HEAT_CHECK_SECONDS and written again if the Laser Bushwhacker put its
+ * own value back (it sets the weapon up again when the game reloads its data). */
 #define HEAT_CAPACITY_OFFSET 0x60u
 #define HEAT_SHOT_OFFSET 0x74u
-#define HEAT_HOOK_PRIORITY 100
-static HfFn_WeaponHeatRecord g_nextHeatRecord;
-static uint64_t g_heatResource;
-static float g_heatShot;
-static volatile int g_heatWrites;
-static int g_heatLogged;
+#define HEAT_MODULE "laser_bushwhacker.dll"
+#define HEAT_CHECK_SECONDS 3.0f
+#define HEAT_CHUNK 65536u
+#define HEAT_TRIES 40 /* tries to find it after the Laser Bushwhacker; about two minutes */
+static uintptr_t g_heatVar;       /* the Laser Bushwhacker's heat per shot variable; 0 until found */
+static float g_heatWanted, g_heatFocus, g_heatWait;
+static HfRef g_heatEntity;        /* the Falchion's entity */
+static int g_heatPending, g_heatTries, g_heatFixes;
+static char g_heatUnit[96];
 
-static void* HeatRecordDetour(void* descriptor)
+static int NearFloat(float a, float b) { float d = a - b; return d > -0.001f && d < 0.001f; }
+
+/* The module's image searched for the aligned pair (shot, focus): the number of places that hold it; the first in *at. */
+static int HeatFind(uintptr_t base, size_t size, float shot, float focus, uintptr_t* at)
 {
-    void* record = g_nextHeatRecord(descriptor);
-    if (!record || !descriptor || *(const uint64_t*)descriptor != g_heatResource) return record;
-    float capacity, now;
-    memcpy(&capacity, (const uint8_t*)record + HEAT_CAPACITY_OFFSET, 4);
-    memcpy(&now, (const uint8_t*)record + HEAT_SHOT_OFFSET, 4);
-    if (!(now > 0.0f && now < capacity) || now == g_heatShot) return record; /* focused shot, a charge-up pulse, or already set */
-    if (g_hf->write((uintptr_t)record + HEAT_SHOT_OFFSET, &g_heatShot, 4) == 0) g_heatWrites++;
-    return record;
+    static unsigned char buf[HEAT_CHUNK + 8];
+    int hits = 0;
+    for (size_t off = 0; off < size; off += HEAT_CHUNK)
+    {
+        size_t n = size - off < HEAT_CHUNK + 8 ? size - off : HEAT_CHUNK + 8;
+        if (g_hf->read(base + off, buf, n) != 0) continue; /* a page that cannot be read holds no variable */
+        for (size_t i = 0; i < HEAT_CHUNK && i + 8 <= n; i += 4)
+        {
+            float a, b;
+            memcpy(&a, buf + i, 4);
+            memcpy(&b, buf + i + 4, 4);
+            if (NearFloat(a, shot) && NearFloat(b, focus)) { if (!hits) *at = base + off + i; hits++; }
+        }
+    }
+    return hits;
+}
+
+/* One try at finding the variable and setting it: 1 done, 0 not yet (the Laser Bushwhacker may not have set itself up), -1 never. */
+static int HeatTry(int first)
+{
+    HfField shotField = {"WeaponHeatComponentData", LAYOUT, HEAT_SHOT_OFFSET, 4, HF_TYPE_F32, 0};
+    HfField capField = {"WeaponHeatComponentData", LAYOUT, HEAT_CAPACITY_OFFSET, 4, HF_TYPE_F32, 0};
+    HfLiveValue shot, cap;
+    if (!g_hf->get_live(g_mod, g_heatEntity, &shotField, &shot) || !g_hf->get_live(g_mod, g_heatEntity, &capField, &cap))
+    { if (first) LOG("mod content: %s heat.heat_per_shot: the Falchion's heat record is not readable yet; trying again", g_heatUnit); return 0; }
+    float now = (float)shot.now.number, focus = (float)cap.now.number * 1.05f;
+    size_t size = 0;
+    uintptr_t base = g_hf->module_base(HEAT_MODULE, &size), at = 0;
+    if (!base || !size)
+    { if (first) LOG("mod content: %s heat.heat_per_shot: %s is not loaded (yet); trying again", g_heatUnit, HEAT_MODULE); return 0; }
+    int hits = HeatFind(base, size, now, focus, &at);
+    if (hits == 0)
+    { if (first) LOG("mod content: %s heat.heat_per_shot: the Laser Bushwhacker's heat per shot (%g, then %g) is not in its module yet; trying again", g_heatUnit, (double)now, (double)focus); return 0; }
+    if (hits > 1)
+    {
+        LOG("mod content: %s heat.heat_per_shot skipped: the Laser Bushwhacker's heat per shot (%g, then %g) was found in %d places in its module, not one; "
+            "nothing written (a Laser Bushwhacker other than 0.7.0?)", g_heatUnit, (double)now, (double)focus, hits);
+        return -1;
+    }
+    g_heatFocus = focus;
+    if (g_hf->write(at, &g_heatWanted, 4) != 0)
+    { LOG("mod content: %s heat.heat_per_shot skipped: writing the Laser Bushwhacker's variable (%s + 0x%llx) was refused (%s)", g_heatUnit, HEAT_MODULE,
+          (unsigned long long)(at - base), g_hf->last_log(g_mod)); return -1; }
+    g_heatVar = at;
+    g_heatWait = HEAT_CHECK_SECONDS;
+    LOG("mod content: %s heat.heat_per_shot = %g (the Laser Bushwhacker's own value, %g before: %s + 0x%llx; its heat record and the game's functions are not touched; "
+        "single shot only)", g_heatUnit, (double)g_heatWanted, (double)now, HEAT_MODULE, (unsigned long long)(at - base));
+    return 1;
 }
 
 static void FalchionHeat(const char* unit, uint64_t entity, double value, Tally* t)
 {
     if (value < 0.0 || value > 1000.0) { LOG("mod content: %s heat.heat_per_shot = %g is not a heat; skipped", unit, value); t->missing++; return; }
-    if (g_heatResource) return; /* in already */
-    if (!hf_has_functions_(g_mod)) { LOG("mod content: %s heat.heat_per_shot skipped: this HellForge has no game functions by name (SDK 16)", unit); t->missing++; return; }
-    g_heatResource = entity;
-    g_heatShot = (float)value;
-    if (hf_hook_WeaponHeatRecord(g_mod, HeatRecordDetour, &g_nextHeatRecord, HEAT_HOOK_PRIORITY) != 0)
-    {
-        g_heatResource = 0;
-        LOG("mod content: %s heat.heat_per_shot skipped: the heat record hook was refused (%s)", unit, g_hf->last_log(g_mod));
-        t->refused++;
-        return;
-    }
-    t->applied++;
-    LOG("mod content: %s heat.heat_per_shot = %g (hook on WeaponHeatRecord after the Laser Bushwhacker's own, resource %016llx; single shot only)", unit,
-        value, (unsigned long long)entity);
+    if (g_heatVar || g_heatPending) return; /* in already, or on its way */
+    snprintf(g_heatUnit, sizeof g_heatUnit, "%s", unit);
+    g_heatWanted = (float)value;
+    g_heatEntity = entity;
+    int r = HeatTry(1);
+    if (r == 1) t->applied++;
+    else if (r < 0) t->refused++;
+    else { g_heatPending = 1; g_heatTries = 1; g_heatWait = HEAT_CHECK_SECONDS; }
 }
 
-static void FalchionHeatTick(void)
+static void FalchionHeatTick(float dt)
 {
-    if (!g_heatWrites || g_heatLogged) return;
-    g_heatLogged = 1;
-    LOG("mod content: the held Falchion's heat per shot is %g (set on its heat record %d time(s) so far)", (double)g_heatShot, g_heatWrites);
+    if (!g_heatVar && !g_heatPending) return;
+    g_heatWait -= dt;
+    if (g_heatWait > 0.0f) return;
+    g_heatWait = HEAT_CHECK_SECONDS;
+    if (g_heatPending)
+    {
+        int r = HeatTry(0);
+        if (r != 0) g_heatPending = 0;
+        else if (++g_heatTries > HEAT_TRIES)
+        { g_heatPending = 0; LOG("mod content: %s heat.heat_per_shot skipped: the Laser Bushwhacker's heat per shot was not found in %d tries; nothing written", g_heatUnit, HEAT_TRIES); }
+        return;
+    }
+    float var = 0.0f, next = 0.0f;
+    if (g_hf->read(g_heatVar, &var, 4) != 0 || g_hf->read(g_heatVar + 4, &next, 4) != 0) return;
+    if (var == g_heatWanted) return; /* in place */
+    if (!NearFloat(next, g_heatFocus))
+    {
+        static int told;
+        if (!told++) LOG("verify: the Laser Bushwhacker's heat per shot is %g, not %g, and the number after it is no longer the focused shot's heat (%g, not %g): the variable has moved; left alone",
+            (double)var, (double)g_heatWanted, (double)next, (double)g_heatFocus);
+        return;
+    }
+    if (g_hf->write(g_heatVar, &g_heatWanted, 4) != 0)
+    {
+        if (RewriteLineOk()) LOG("verify: the Laser Bushwhacker's heat per shot was back at %g and writing %g was refused (%s)", (double)var, (double)g_heatWanted, g_hf->last_log(g_mod));
+        return;
+    }
+    g_heatFixes++;
+    if (RewriteLineOk()) LOG("verify: REWRITTEN by another mod: the Laser Bushwhacker's heat per shot was back at %g; we set %g again (fix %d)", (double)var, (double)g_heatWanted, g_heatFixes);
 }
 #endif
 
@@ -443,7 +528,7 @@ static void ApplyBeamWeapon(const char* unit, const cJSON* values, int final, Ta
     cJSON_ArrayForEach(v, values)
     {
 #if MOD_CONTENT_FALCHION_HEAT
-        if (cJSON_IsNumber(v) && !strcmp(unit, LASER_BUSHWHACKER_CATEGORY + 4) && !strcmp(v->string, "heat.heat_per_shot")) { FalchionHeat(unit, entity, v->valuedouble, t); continue; }
+        if (cJSON_IsNumber(v) && !strcmp(unit, &LASER_BUSHWHACKER_CATEGORY[4]) && !strcmp(v->string, "heat.heat_per_shot")) { FalchionHeat(unit, entity, v->valuedouble, t); continue; }
 #endif
         const BeamRow* use = NULL;
         for (size_t i = 0; i < sizeof kBeamRows / sizeof kBeamRows[0]; i++) if (!strcmp(kBeamRows[i].key, v->string)) use = &kBeamRows[i];
@@ -452,7 +537,9 @@ static void ApplyBeamWeapon(const char* unit, const cJSON* values, int final, Ta
         HfValue hv = {use->type, v->valuedouble, 0};
         if (!use->damage)
         {
-            if (g_hf->set_live(g_mod, entity, &field, &hv, 0)) { t->applied++; LOG("mod content: %s %s = %g", unit, use->key, v->valuedouble); }
+            char what[200];
+            snprintf(what, sizeof what, "%s %s", unit, use->key);
+            if (g_hf->set_live(g_mod, entity, &field, &hv, 0)) { t->applied++; LOG("mod content: %s %s = %g", unit, use->key, v->valuedouble); Guard(entity, &field, &hv, 0, what); }
             else { t->refused++; LOG("mod content: %s %s = %g refused (%s)", unit, use->key, v->valuedouble, g_hf->last_log(g_mod)); }
             continue;
         }
@@ -460,7 +547,13 @@ static void ApplyBeamWeapon(const char* unit, const cJSON* values, int final, Ta
         int ok = 0;
         for (int k = 0; k < nids; k++)
         {
-            if (g_hf->set_live(g_mod, ids[k], &field, &hv, HF_LIVE_SHARED)) ok++;
+            if (g_hf->set_live(g_mod, ids[k], &field, &hv, HF_LIVE_SHARED))
+            {
+                char which[240];
+                ok++;
+                snprintf(which, sizeof which, "%s %s (damage row %llu)", unit, use->key, (unsigned long long)ids[k]);
+                Guard(ids[k], &field, &hv, HF_LIVE_SHARED, which);
+            }
             else LOG("mod content: %s %s = %g refused on damage %llu (%s)", unit, use->key, v->valuedouble, (unsigned long long)ids[k], g_hf->last_log(g_mod));
         }
         if (ok) { t->applied++; LOG("mod content: %s %s = %g (%d damage row(s))", unit, use->key, v->valuedouble, ok); }
@@ -505,7 +598,14 @@ static void ApplyLegacy(const char* target, const cJSON* values, int final, Tall
         if (!strcmp(use->key, "fire_mode.modes.1")) /* the file's value is the fire mode (3 = burst) */
         { HfLiveValue before; if (g_hf->get_live(g_mod, entity, &field, &before)) LOG("mod content: Legacy first fire mode was %g, setting %g (burst replaces auto)", before.now.number, value); }
         HfValue hv = {use->type, value, 0};
-        if (g_hf->set_live(g_mod, target_entity, &field, &hv, use->kind ? HF_LIVE_SHARED : 0)) { t->applied++; LOG("mod content: Legacy %s = %g", use->key, value); }
+        if (g_hf->set_live(g_mod, target_entity, &field, &hv, use->kind ? HF_LIVE_SHARED : 0))
+        {
+            char what[160];
+            t->applied++;
+            LOG("mod content: Legacy %s = %g", use->key, value);
+            snprintf(what, sizeof what, "Legacy %s", use->key);
+            Guard(target_entity, &field, &hv, use->kind ? HF_LIVE_SHARED : 0, what);
+        }
         else { t->refused++; LOG("mod content: Legacy %s = %g refused (%s)", use->key, value, g_hf->last_log(g_mod)); }
     }
     TextStart();
@@ -522,6 +622,10 @@ static void ApplyLegacy(const char* target, const cJSON* values, int final, Tall
 #define TEXT_SLICE (4u << 20)
 #define TEXT_GAP_SECONDS 15.0f
 #define TEXT_CHUNK (1u << 20)
+typedef struct { uintptr_t at; int wide, rewrites, unreadable, lost; } TextCopy; /* a copy of the description text this mod replaced */
+#define MAX_TEXT_COPIES 8
+static TextCopy g_textCopy[MAX_TEXT_COPIES];
+static int g_ntextCopy, g_textArmed;
 static char g_oldU8[256], g_newU8[256];
 static wchar_t g_oldU16[256], g_newU16[256];
 static size_t g_lenU8, g_lenU16;
@@ -550,7 +654,11 @@ static void TextStart(void)
 static void TextPatch(uintptr_t at, const void* data, size_t len, const char* what)
 {
     SIZE_T wrote = 0;
-    if (WriteProcessMemory(GetCurrentProcess(), (LPVOID)at, data, len, &wrote) && wrote == len) { g_textReplaced++; g_textState = 2; LOG("mod content: Legacy description text replaced (%s copy at %p); sweep stopped", what, (void*)at); }
+    if (WriteProcessMemory(GetCurrentProcess(), (LPVOID)at, data, len, &wrote) && wrote == len)
+    {
+        if (g_ntextCopy < MAX_TEXT_COPIES) { TextCopy c = {at, !strcmp(what, "UTF-16"), 0, 0, 0}; g_textCopy[g_ntextCopy++] = c; }
+        g_textReplaced++; g_textState = 2; LOG("mod content: Legacy description text replaced (%s copy at %p); sweep stopped", what, (void*)at);
+    }
     else LOG("mod content: Legacy description text found at %p but not writable", (void*)at);
 }
 
@@ -613,7 +721,219 @@ static void TextTick(float dt)
     if (g_textState != 1) return;
     if (g_textWait > 0.0f) { g_textWait -= dt; return; }
     TextSlice();
+    if (g_textState == 2 && g_ntextCopy && !g_textArmed) { g_textArmed = 1; VerifyArm("the AR-23L description text was replaced"); }
 }
+
+/* ==== VERIFY BEGIN ====================================================================================================
+ * Every value this mod writes to another mod's content (a weapon, stratagem or beam another mod added) is read back right after
+ * it is written, and then every VERIFY_SECONDS for VERIFY_CHECKS checks (3 s for 30 s), because some of those mods rewrite
+ * their own rows a moment after this mod has set them (the ARC-11 Pylon Launcher's pass over its projectile rows runs about a
+ * second after this mod's values go in). A value that is not what this mod set is put back and the rewrite is logged; the log
+ * line begins "verify:". The window starts when the values are written, again when the game reloads its entity data (the mods
+ * rewrite their rows then too), and when the AR-23L description text is replaced.
+ * A value is only watched if it read back as written right after the write, so a difference later is someone else's change.
+ * set_live is tried first; if the value is still not ours, the live edit is undone (set_live with no value) and set again, so
+ * that HellForge has to write the row even if it skips a write it thinks it has already made.
+ * The LAS-23 Falchion's heat per shot has its own check (FalchionHeatTick, every 3 s all session); its rewrites are logged here too. */
+#define VERIFY_SECONDS 3.0f
+#define VERIFY_CHECKS 10 /* x VERIFY_SECONDS = 30 s */
+#define MAX_GUARD 192
+#define MAX_REWRITE_LINES 300
+
+typedef struct
+{
+    HfRef target;
+    HfField field;
+    HfValue value;
+    uint32_t flags;
+    char what[160];
+    int rewrites, stuck, unreadable;
+} Guarded;
+static Guarded g_guard[MAX_GUARD];
+static int g_nguard, g_guardNoBaseline, g_guardDropped;
+static float g_verifyWait, g_verifyElapsed;
+static int g_verifyLeft, g_verifyRound, g_verifyLines, g_verifyArms;
+static int g_verifyRewrites, g_verifyHeld, g_verifyStuck, g_verifyUnreadable; /* totals over every window */
+
+static int SameValue(uint32_t type, const HfValue* a, const HfValue* b)
+{
+    if (type == HF_TYPE_U64) return a->u64 == b->u64;
+    if (type == HF_TYPE_F32) return (float)a->number == (float)b->number;
+    return a->number == b->number;
+}
+
+/* 1 while the log still takes rewrite lines; the line that says the limit was reached is logged once. */
+static int RewriteLineOk(void)
+{
+    if (g_verifyLines < MAX_REWRITE_LINES) { g_verifyLines++; return 1; }
+    if (g_verifyLines == MAX_REWRITE_LINES) { g_verifyLines++; LOG("verify: %d rewrite lines logged; further ones are counted, not logged (the totals follow each window)", MAX_REWRITE_LINES); }
+    return 0;
+}
+
+static int ReadsAs(const Guarded* w)
+{
+    HfLiveValue now;
+    return g_hf->get_live(g_mod, w->target, &w->field, &now) && SameValue(w->field.type, &now.now, &w->value);
+}
+
+/* A value just written with set_live: watched from now on if it reads back as written. */
+static void Guard(HfRef target, const HfField* field, const HfValue* value, uint32_t flags, const char* what)
+{
+    if (!MOD_CONTENT_VERIFY) return;
+    HfLiveValue now;
+    int readable = g_hf->get_live(g_mod, target, field, &now);
+    if (!readable || !SameValue(field->type, &now.now, value))
+    {
+        g_guardNoBaseline++;
+        if (!readable) LOG("verify: %s = %g could not be read back right after the write; not watched", what, value->number);
+        else LOG("verify: %s = %g reads back as %g right after the write; not watched", what, value->number, now.now.number);
+        return;
+    }
+    for (int i = 0; i < g_nguard; i++)
+    {
+        Guarded* w = &g_guard[i];
+        if (w->target == target && w->field.offset == field->offset && !strcmp(w->field.component, field->component))
+        { w->value = *value; w->flags = flags; snprintf(w->what, sizeof w->what, "%s", what); return; } /* the same field written again: the later value is the one kept */
+    }
+    if (g_nguard >= MAX_GUARD)
+    {
+        if (!g_guardDropped++) LOG("verify: more than %d values written; the rest are not watched", MAX_GUARD);
+        return;
+    }
+    Guarded* w = &g_guard[g_nguard++];
+    memset(w, 0, sizeof *w);
+    w->target = target; w->field = *field; w->value = *value; w->flags = flags;
+    snprintf(w->what, sizeof w->what, "%s", what);
+}
+
+/* The AR-23L description text's copies that were replaced: put back if the backport wrote its own text there again. */
+static void TextVerify(int* rewritten, int* held, int* stuck, int* unreadable)
+{
+    for (int i = 0; i < g_ntextCopy; i++)
+    {
+        TextCopy* c = &g_textCopy[i];
+        size_t len = c->wide ? g_lenU16 * 2 : g_lenU8;
+        const void* ours = c->wide ? (const void*)g_newU16 : (const void*)g_newU8;
+        const void* theirs = c->wide ? (const void*)g_oldU16 : (const void*)g_oldU8;
+        unsigned char cur[1024];
+        SIZE_T got = 0;
+        if (len == 0 || len > sizeof cur) continue;
+        if (!ReadProcessMemory(GetCurrentProcess(), (LPCVOID)c->at, cur, len, &got) || got != len)
+        {
+            (*unreadable)++;
+            if (!c->unreadable++ && RewriteLineOk()) LOG("verify: the AR-23L description text (%s copy at %p) could not be read at check %d; the memory may be gone", c->wide ? "UTF-16" : "UTF-8", (void*)c->at, g_verifyRound);
+            continue;
+        }
+        if (!memcmp(cur, ours, len)) continue;
+        (*rewritten)++;
+        c->rewrites++;
+        if (!memcmp(cur, theirs, len))
+        {
+            SIZE_T wrote = 0;
+            int ok = WriteProcessMemory(GetCurrentProcess(), (LPVOID)c->at, ours, len, &wrote) && wrote == len;
+            if (RewriteLineOk()) LOG("verify: REWRITTEN by another mod (check %d, %.0f s after our write): the AR-23L description text (%s copy at %p) is the backport's own text again; %s",
+                g_verifyRound, (double)g_verifyElapsed, c->wide ? "UTF-16" : "UTF-8", (void*)c->at, ok ? "put back" : "could NOT be put back (write refused)");
+            if (ok) (*held)++; else (*stuck)++;
+        }
+        else
+        {
+            (*stuck)++;
+            if (!c->lost++ && RewriteLineOk()) LOG("verify: the AR-23L description text (%s copy at %p) holds neither our text nor the backport's at check %d; left alone (the text may have moved)",
+                c->wide ? "UTF-16" : "UTF-8", (void*)c->at, g_verifyRound);
+        }
+    }
+}
+
+static void VerifyCheck(void)
+{
+    g_verifyRound++;
+    int rewritten = 0, held = 0, stuck = 0, unreadable = 0;
+    for (int i = 0; i < g_nguard; i++)
+    {
+        Guarded* w = &g_guard[i];
+        HfLiveValue now;
+        if (!g_hf->get_live(g_mod, w->target, &w->field, &now))
+        {
+            unreadable++;
+            if (!w->unreadable++ && RewriteLineOk()) LOG("verify: %s could not be read at check %d; trying again at the next", w->what, g_verifyRound);
+            continue;
+        }
+        if (SameValue(w->field.type, &now.now, &w->value)) continue;
+        rewritten++;
+        w->rewrites++;
+        if (RewriteLineOk()) LOG("verify: REWRITTEN by another mod (check %d, %.0f s after our write): %s: we set %g, found %g; the base is %g (%s)",
+            g_verifyRound, (double)g_verifyElapsed, w->what, w->value.number, now.now.number, now.base.number, now.mod ? now.mod : "the game's own");
+        const char* how = "set_live";
+        int accepted = g_hf->set_live(g_mod, w->target, &w->field, &w->value, w->flags);
+        int ok = accepted && ReadsAs(w);
+        if (!ok)
+        {
+            g_hf->set_live(g_mod, w->target, &w->field, NULL, w->flags); /* undo, so that the next write is a change HellForge has to make */
+            how = "undo, then set_live";
+            accepted = g_hf->set_live(g_mod, w->target, &w->field, &w->value, w->flags);
+            ok = accepted && ReadsAs(w);
+        }
+        if (ok) { held++; if (RewriteLineOk()) LOG("verify:   put back (%s): %s = %g", how, w->what, w->value.number); }
+        else
+        {
+            stuck++;
+            w->stuck++;
+            HfLiveValue after;
+            double found = g_hf->get_live(g_mod, w->target, &w->field, &after) ? after.now.number : 0.0;
+            if (RewriteLineOk()) LOG("verify:   NOT put back: %s still reads %g after set_live and after undo, then set_live%s%s", w->what, found,
+                accepted ? "" : "; HellForge refused: ", accepted ? "" : g_hf->last_log(g_mod));
+        }
+    }
+    TextVerify(&rewritten, &held, &stuck, &unreadable);
+    g_verifyRewrites += rewritten; g_verifyHeld += held; g_verifyStuck += stuck; g_verifyUnreadable += unreadable;
+    LOG("verify: check %d of %d (%.0f s): %d value(s) watched, %d rewritten by another mod, %d put back, %d not put back, %d unreadable",
+        g_verifyRound, VERIFY_CHECKS, (double)g_verifyElapsed, g_nguard, rewritten, held, stuck, unreadable);
+}
+
+static void VerifySummary(void)
+{
+    LOG("verify: window over after %d check(s): %d value(s) watched (%d more not watched: they did not read back as written), %d rewrite(s) by another mod so far in all windows, %d put back, %d not put back, %d unreadable",
+        g_verifyRound, g_nguard, g_guardNoBaseline, g_verifyRewrites, g_verifyHeld, g_verifyStuck, g_verifyUnreadable);
+    for (int i = 0; i < g_nguard; i++)
+        if (g_guard[i].rewrites || g_guard[i].unreadable)
+            LOG("verify:   %s: rewritten %d time(s) so far, %d not put back, unreadable %d time(s)", g_guard[i].what, g_guard[i].rewrites, g_guard[i].stuck, g_guard[i].unreadable);
+    for (int i = 0; i < g_ntextCopy; i++)
+        if (g_textCopy[i].rewrites)
+            LOG("verify:   the AR-23L description text (%s copy at %p): rewritten %d time(s) so far", g_textCopy[i].wide ? "UTF-16" : "UTF-8", (void*)g_textCopy[i].at, g_textCopy[i].rewrites);
+}
+
+static void VerifyArm(const char* why)
+{
+    if (!MOD_CONTENT_VERIFY) return;
+    if (!g_nguard && !g_ntextCopy) { LOG("verify: nothing to watch (%s)", why); return; }
+    g_verifyLeft = VERIFY_CHECKS;
+    g_verifyWait = VERIFY_SECONDS;
+    g_verifyElapsed = 0.0f;
+    g_verifyRound = 0;
+    g_verifyArms++;
+    LOG("verify: %s: watching %d value(s)%s every %.0f s for %.0f s (window %d)", why, g_nguard, g_ntextCopy ? " and the AR-23L description text" : "",
+        (double)VERIFY_SECONDS, (double)(VERIFY_SECONDS * VERIFY_CHECKS), g_verifyArms);
+}
+
+static volatile int g_rearm; /* set by the data-reload events (the loader's thread); the window is opened on the game thread, here */
+
+static void VerifyTick(float dt)
+{
+    if (g_rearm)
+    {
+        int why = g_rearm;
+        g_rearm = 0;
+        VerifyArm(why == 1 ? "the game reloaded its entity data" : "the game reloaded its projectile data");
+    }
+    if (g_verifyLeft <= 0) return;
+    g_verifyElapsed += dt;
+    g_verifyWait -= dt;
+    if (g_verifyWait > 0.0f) return;
+    g_verifyWait = VERIFY_SECONDS;
+    VerifyCheck();
+    if (--g_verifyLeft == 0) VerifySummary();
+}
+/* ==== VERIFY END ====================================================================================================== */
 
 /* Fields copied from one record to another in the running game, so the copy always matches the source as the game (and
  * HellForge) has it. The G-109 Urchin's detonation damage takes the G-23 Stun's Status 1; its Status 2 is in
@@ -677,14 +997,16 @@ static void Attempt(void)
     LOG("mod content: %d value(s) applied, %d refused by HellForge, %d skipped (see above)%s", t.applied,
         t.refused, t.missing, check.waiting ? "; some were still not readable after waiting" : "");
     g_state = 2;
+    VerifyArm("values written");
 }
 
 void ModContentTick(float dt)
 {
     TextTick(dt);
 #if MOD_CONTENT_FALCHION_HEAT
-    FalchionHeatTick();
+    FalchionHeatTick(dt);
 #endif
+    VerifyTick(dt);
     if (g_state != 1) return;
     g_waited += dt;
     g_wait -= dt;
@@ -697,8 +1019,18 @@ static void Ready(void)
 {
     if (g_state == 0 && g_entitiesReady && g_projectilesReady && g_values) { g_state = 1; g_wait = 0.0f; g_waited = 0.0f; }
 }
-static void EntitiesReady(HfMod* mod, HfEvent event, void* user) { g_entitiesReady = 1; Ready(); }
-static void ProjectilesReady(HfMod* mod, HfEvent event, void* user) { g_projectilesReady = 1; Ready(); }
+static void EntitiesReady(HfMod* mod, HfEvent event, void* user)
+{
+    g_entitiesReady = 1;
+    Ready();
+    if (g_state == 2) g_rearm = 1; /* the game thread opens the window (VerifyTick) */
+}
+static void ProjectilesReady(HfMod* mod, HfEvent event, void* user)
+{
+    g_projectilesReady = 1;
+    Ready();
+    if (g_state == 2) g_rearm = 2;
+}
 
 void ModContentInit(const HfApi* hf, HfMod* mod)
 {

@@ -2,6 +2,11 @@
 
 Every value is listed old → new on the [Vanilla+ patch notes](https://telair-jc.github.io/helldivers-hotfixer/vanilla-plus.html), which cover just Gunplay Governor and Arsenal Augmenter. The [Complete patch notes](https://telair-jc.github.io/helldivers-hotfixer/) cover the whole modpack. "Old" is the game's own value.
 
+## 0.9.5 (beta)
+
+- LAS-22 Shear (Helldrivers Warbond mod): the explosive shot it fires when it overheats now goes where the gun points. The game fires it about 0.84 degrees too low, so it landed below the beam, and further below at longer range. Applied only while that mod is on. Tested solo; co-op testing is still to come.
+- Changes to weapons and stratagems from other mods are now checked for 30 seconds after they are made and put back if the other mod overwrites them
+
 ## 0.9.1 (beta)
 
 - AR-23L Liberator Legacy: recoil retuned (horizontal climb 7 → 6, vertical climb 26 → 60, horizontal drift 10 → 15, vertical drift 13 → 30)

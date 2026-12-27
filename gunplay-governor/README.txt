@@ -1,4 +1,4 @@
-Gunplay Governor 0.9.1 beta (HellForge shared gameplay mod)
+Gunplay Governor 0.9.5 beta (HellForge shared gameplay mod)
 Part of the Helldivers Hotfixer Modpack (https://github.com/Telair-JC/helldivers-hotfixer). Required together with Arsenal Augmenter.
 In: Complete Experience and Vanilla+ Experience.
 
@@ -19,10 +19,15 @@ WEAPONS ADDED BY OTHER MODS
   Handling for the R-40 Sightliner, P-44 Mist, AMW-20 Apex, LAS-44 Nova, GL-I4 Incinerator, ARC-11 Pylon Launcher, Sanitiser, AR-23L
   Liberator Legacy, Laser Bushwhacker, Laser DMR and the HELLDIVERS X DUNE warbond's CE-96 Lasgun is set by this mod's own code
   (src/gunplay_governor.c with src/mod_content.c) rather than the stats file. Nothing here needs those mods: a weapon that is not
-  installed has its values skipped with one log line.
+  installed has its values skipped with one log line. Each value is read back every 3 seconds for 30 seconds after it is written, and
+  after the game reloads its data; one that another mod has rewritten is put back.
+
+LAS-22 SHEAR (HELLDRIVERS WARBOND)
+  The explosive shot the Shear fires when it overheats goes where the gun points, the same way as its beam (src/shear_aim.c), for
+  every player's Shear in a lobby. It does nothing without the Helldrivers Warbond mod.
 
 INSTALL
-  1. Put gunplay-governor-0.9.1.zip in <HellForge>\mods (keep it as the zip).
+  1. Put gunplay-governor-0.9.5.zip in <HellForge>\mods (keep it as the zip).
   2. Switch it on on the Mods page.
   3. Play. Changes apply to the next session.
 
@@ -35,6 +40,7 @@ CO-OP
 
 LOG
   mod-local.gunplay-governor.log (under the CONSOLE page's log folder). It lists every value applied, refused or skipped.
+  The lines starting "verify:" list every value another mod rewrote, what it was changed to, and whether it was put back.
 
 CREDITS
   Written for the Helldivers Hotfixer Modpack by Telair.
