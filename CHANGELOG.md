@@ -2,6 +2,11 @@
 
 Every value is listed old → new on the [Vanilla+ patch notes](https://telair-jc.github.io/helldivers-hotfixer/vanilla-plus.html), which cover just Gunplay Governor and Arsenal Augmenter. The [Complete patch notes](https://telair-jc.github.io/helldivers-hotfixer/) cover the whole modpack. "Old" is the game's own value.
 
+## 0.9.6 (beta)
+
+- No gameplay changes
+- Newer HellForge versions now warn on the Mods page when Arsenal Augmenter is missing or switched off, since the two are required together
+
 ## 0.9.5 (beta)
 
 - LAS-22 Shear (Helldrivers Warbond mod): the explosive shot it fires when it overheats now goes where the gun points. The game fires it about 0.84 degrees too low, so it landed below the beam, and further below at longer range. Applied only while that mod is on. Tested solo; co-op testing is still to come.
