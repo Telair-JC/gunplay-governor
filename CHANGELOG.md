@@ -2,6 +2,17 @@
 
 Every value is listed old → new on the [Vanilla+ patch notes](https://telair-jc.github.io/helldivers-hotfixer/vanilla-plus.html), which cover just Gunplay Governor and Arsenal Augmenter. The [Complete patch notes](https://telair-jc.github.io/helldivers-hotfixer/) cover the whole modpack. "Old" is the game's own value.
 
+## 0.9.7 (beta)
+
+Changes below are listed from 0.9.6 to 0.9.7.
+
+- Machine gun recoil retuned: the guns now climb much more while firing
+  - MG-43 Machine Gun: vertical climb 16 → 90, horizontal climb 12 → 8, vertical drift 40 → 45, horizontal drift 18 → 20
+  - MG-206 Heavy Machine Gun: vertical climb 24 → 120, horizontal climb 18 → 12, horizontal drift 24 → 30
+  - M-105 Stalwart: vertical climb 8 → 60, vertical drift 20 → 30, horizontal drift 12 → 15
+  - M-1000 Maxigun: vertical climb 30 → 80, vertical drift 20 → 40, horizontal drift 16 → 20
+  - MGX-42 Bullet Storm: vertical climb 8 → 20, horizontal drift 5 → 10
+
 ## 0.9.6 (beta)
 
 - No gameplay changes

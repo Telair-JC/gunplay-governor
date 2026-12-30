@@ -4,8 +4,10 @@
     "M-1000 Maxigun": {
       "weapon.ergonomics": 20,
       "weapon.recoil_climb_horizontal": 8,
-      "weapon.recoil_drift_horizontal": 16,
-      "weapon.sway": 0.9
+      "weapon.recoil_drift_horizontal": 20,
+      "weapon.sway": 0.9,
+      "weapon.recoil_climb_vertical": 80,
+      "weapon.recoil_drift_vertical": 40
     },
     "40-K Meltagun": {
       "weapon.ergonomics": 30
@@ -263,9 +265,9 @@
     },
     "M-105 Stalwart": {
       "weapon.recoil_climb_horizontal": 6,
-      "weapon.recoil_climb_vertical": 8,
-      "weapon.recoil_drift_horizontal": 12,
-      "weapon.recoil_drift_vertical": 20,
+      "weapon.recoil_climb_vertical": 60,
+      "weapon.recoil_drift_horizontal": 15,
+      "weapon.recoil_drift_vertical": 30,
       "weapon.sway": 0.8,
       "weapon.horizontal_spread": 4,
       "weapon.vertical_spread": 4
@@ -305,9 +307,9 @@
     },
     "MG-206 Heavy Machine Gun": {
       "weapon.ergonomics": 20,
-      "weapon.recoil_climb_horizontal": 18,
-      "weapon.recoil_climb_vertical": 24,
-      "weapon.recoil_drift_horizontal": 24,
+      "weapon.recoil_climb_horizontal": 12,
+      "weapon.recoil_climb_vertical": 120,
+      "weapon.recoil_drift_horizontal": 30,
       "weapon.recoil_drift_vertical": 60,
       "weapon.sway": 0.8,
       "weapon.horizontal_spread": 4,
@@ -315,15 +317,17 @@
     },
     "MG-43 Machine Gun": {
       "weapon.ergonomics": 30,
-      "weapon.recoil_climb_horizontal": 12,
-      "weapon.recoil_climb_vertical": 16,
-      "weapon.recoil_drift_horizontal": 18,
-      "weapon.recoil_drift_vertical": 40,
+      "weapon.recoil_climb_horizontal": 8,
+      "weapon.recoil_climb_vertical": 90,
+      "weapon.recoil_drift_horizontal": 20,
+      "weapon.recoil_drift_vertical": 45,
       "weapon.sway": 0.8
     },
     "MGX-42 Bullet Storm": {
       "weapon.ergonomics": 40,
-      "weapon.sway": 0.7
+      "weapon.sway": 0.7,
+      "weapon.recoil_climb_vertical": 20,
+      "weapon.recoil_drift_horizontal": 10
     },
     "MLS-4X Commando": {
       "weapon.sway": 0.8
