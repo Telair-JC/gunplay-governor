@@ -39,6 +39,6 @@ HF_MOD_EXPORT int hellforge_mod_init(const HfApi* hf, HfMod* mod)
     if (!hf->on_game_thread(mod, Tick, NULL)) { hf->log(mod, "no game-thread callback: the mod weapons' values are not applied"); return 1; }
     ModContentInit(hf, mod);
     ShearAimInit(hf, mod);
-    hf->log(mod, "Gunplay Governor %s: ready", "0.9.7");
+    hf->log(mod, "Gunplay Governor %s: ready", "0.9.8");
     return 0;
 }

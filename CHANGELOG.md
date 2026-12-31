@@ -2,6 +2,10 @@
 
 Every value is listed old → new on the [Vanilla+ patch notes](https://telair-jc.github.io/helldivers-hotfixer/vanilla-plus.html), which cover just Gunplay Governor and Arsenal Augmenter. The [Complete patch notes](https://telair-jc.github.io/helldivers-hotfixer/) cover the whole modpack. "Old" is the game's own value.
 
+## 0.9.8 (beta)
+
+- No changes, revision changed to keep parity with modpack
+
 ## 0.9.7 (beta)
 
 Changes below are listed from 0.9.6 to 0.9.7.

@@ -1,4 +1,4 @@
-Gunplay Governor 0.9.7 beta (HellForge shared gameplay mod)
+Gunplay Governor 0.9.8 beta (HellForge shared gameplay mod)
 Part of the Helldivers Hotfixer Modpack (https://github.com/Telair-JC/helldivers-hotfixer). Required together with Arsenal Augmenter.
 In: Complete Experience and Vanilla+ Experience.
 
@@ -27,7 +27,7 @@ LAS-22 SHEAR (HELLDRIVERS WARBOND)
   every player's Shear in a lobby. It does nothing without the Helldrivers Warbond mod.
 
 INSTALL
-  1. Put gunplay-governor-0.9.7.zip in <HellForge>\mods (keep it as the zip).
+  1. Put gunplay-governor-0.9.8.zip in <HellForge>\mods (keep it as the zip).
   2. Switch it on on the Mods page.
   3. Play. Changes apply to the next session.
 
